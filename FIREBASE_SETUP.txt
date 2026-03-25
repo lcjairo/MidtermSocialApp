@@ -1,0 +1,37 @@
+Firebase setup for K-Files (Auth + Firestore + Storage)
+=======================================================
+
+1) Create a Firebase project at https://console.firebase.google.com
+
+2) Install FlutterFire CLI and generate config (recommended):
+   dart pub global activate flutterfire_cli
+   cd your_project
+   flutterfire configure
+   This overwrites lib/firebase_options.dart with real keys for Android, iOS, Web, etc.
+
+3) Android
+   - Register an Android app with package name: com.example.midterm_act
+   - Download google-services.json and replace android/app/google-services.json
+
+4) Enable in Firebase Console
+   - Authentication: Email/Password
+   - Firestore Database: create database (start in test mode, then deploy rules)
+   - Storage: enable default bucket
+
+5) Deploy security rules (from project root, with Firebase CLI):
+   firebase deploy --only firestore:rules,storage
+
+   Or paste firebase/firestore.rules and firebase/storage.rules in the Firebase Console.
+
+6) Firestore indexes
+   - If the app logs a link to create a composite index, open it and click Create.
+   - Posts: collection "posts", field "createdAt" descending (usually auto-created).
+   - Stories: collection "stories", field "createdAt" descending.
+
+7) Build APK
+   flutter build apk
+
+Notes
+-----
+- Replace all REPLACE_* placeholders in lib/firebase_options.dart until you run flutterfire configure.
+- Video uploads are not implemented for cloud; use photos for posts and stories.
